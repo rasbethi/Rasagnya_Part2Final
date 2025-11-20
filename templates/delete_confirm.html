@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Delete - EduFlow Pro{% endblock %}
+
+{% block content %}
+<div class="delete-confirm-container">
+    <div class="delete-confirm-card">
+        <h1>Confirm Deletion</h1>
+        <p class="delete-warning">
+            Are you sure you want to delete <strong>{{ item_name }}</strong>?
+        </p>
+        <p class="delete-note">This action cannot be undone.</p>
+        
+        <form method="POST" class="delete-form">
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                <a href="{{ cancel_url }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

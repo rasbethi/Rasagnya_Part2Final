@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Home - EduFlow Pro{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <!-- Hero Section -->
+    <div class="home-hero">
+        <div class="hero-icon-container">
+            <div class="hero-icon">🎓</div>
+            <div class="icon-glow"></div>
+        </div>
+        <h1 class="hero-title">
+            <span class="title-line-1">Transform Your</span>
+            <span class="title-line-2">Educational Experience</span>
+        </h1>
+        <p class="home-subtitle">EduFlow Pro - Where Innovation Meets Excellence</p>
+        <p class="hero-description">
+            Streamline university operations, manage student data effortlessly, and unlock the power of intelligent
+            educational management.
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">✨</div>
+                <div class="stat-label">Smart Management</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">⚡</div>
+                <div class="stat-label">Lightning Fast</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">🔒</div>
+                <div class="stat-label">Secure & Reliable</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+        <h2 class="section-title">Everything You Need in One Place</h2>
+        <p class="section-subtitle">Powerful tools designed for modern educational institutions</p>
+
+        <div class="home-cards">
+            <div class="home-card card-university">
+                <div class="card-icon-container">
+                    <div class="card-icon">🏛️</div>
+                    <div class="card-badge">NEW</div>
+                </div>
+                <h2>Universities</h2>
+                <p class="card-description">
+                    Comprehensive university management made simple. Track institutions, manage accreditation details,
+                    and discover everything you need with our powerful search engine.
+                </p>
+                <ul class="card-features">
+                    <li>✅ Full CRUD Operations</li>
+                    <li>✅ Advanced Search</li>
+                    <li>✅ Smart Validation</li>
+                    <li>✅ Beautiful Interface</li>
+                </ul>
+                <a href="{{ url_for('universities_list') }}" class="btn btn-primary">
+                    Explore Universities <span class="btn-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="home-card card-student">
+                <div class="card-icon-container">
+                    <div class="card-icon">👨‍🎓</div>
+                    <div class="card-badge">POPULAR</div>
+                </div>
+                <h2>Students</h2>
+                <p class="card-description">
+                    Student data management reimagined. Track enrollments, manage majors, monitor graduation progress,
+                    and connect students with their universities seamlessly.
+                </p>
+                <ul class="card-features">
+                    <li>✅ Complete Student Profiles</li>
+                    <li>✅ University Linking</li>
+                    <li>✅ Graduation Tracking</li>
+                    <li>✅ Instant Search</li>
+                </ul>
+                <a href="{{ url_for('students_list') }}" class="btn btn-primary">
+                    Manage Students <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Decorative Elements -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduFlow Pro - University Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/validation.js') }}" defer></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="{{ url_for('index') }}">🎓 EduFlow Pro</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}"
+                        class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
+                <li><a href="{{ url_for('universities_list') }}"
+                        class="{% if request.endpoint and ('university' in request.endpoint or request.endpoint == 'universities_list') %}active{% endif %}">Universities</a>
+                </li>
+                <li><a href="{{ url_for('students_list') }}"
+                        class="{% if request.endpoint and ('student' in request.endpoint or request.endpoint == 'students_list') %}active{% endif %}">Students</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 EduFlow Pro. Empowering education excellence.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Students - EduFlow Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Students</h1>
+    <a href="{{ url_for('student_create') }}" class="btn btn-primary">Add Student</a>
+</div>
+
+<div class="search-container">
+    <form method="GET" action="{{ url_for('students_list') }}" class="search-form">
+        <input type="text" name="search" placeholder="Search all fields..." value="{{ search_term }}"
+            class="search-input">
+        <button type="submit" class="btn btn-secondary">Search</button>
+        {% if search_term %}
+        <a href="{{ url_for('students_list') }}" class="btn btn-link">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+{% if students %}
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>
+                    <a href="{{ url_for('students_list', search=search_term, sort_by='student_id', sort_order='asc' if sort_by != 'student_id' or sort_order == 'desc' else 'desc') }}" class="sort-link">
+                        ID
+                        {% if sort_by == 'student_id' %}
+                            {% if sort_order == 'asc' %}↑{% else %}↓{% endif %}
+                        {% endif %}
+                    </a>
+                </th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Major</th>
+                <th>Graduation Year</th>
+                <th>University</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.first_name }}</td>
+                <td><strong>{{ student.last_name }}</strong></td>
+                <td>{{ student.major }}</td>
+                <td>{{ student.graduation_year }}</td>
+                <td>{{ student.university_name or "—" }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('student_edit', student_id=student.student_id) }}"
+                        class="btn btn-small btn-secondary">Edit</a>
+                    <a href="{{ url_for('student_delete', student_id=student.student_id) }}"
+                        class="btn btn-small btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No students found{% if search_term %} matching "{{ search_term }}"{% endif %}.</p>
+    {% if search_term %}
+    <a href="{{ url_for('students_list') }}" class="btn btn-primary">View All Students</a>
+    {% else %}
+    <a href="{{ url_for('student_create') }}" class="btn btn-primary">Add First Student</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

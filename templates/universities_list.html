@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Universities - EduFlow Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Universities</h1>
+    <a href="{{ url_for('university_create') }}" class="btn btn-primary">Add University</a>
+</div>
+
+<div class="search-container">
+    <form method="GET" action="{{ url_for('universities_list') }}" class="search-form">
+        <input type="text" 
+               name="search" 
+               placeholder="Search all fields..." 
+               value="{{ search_term }}"
+               class="search-input">
+        <button type="submit" class="btn btn-secondary">Search</button>
+        {% if search_term %}
+            <a href="{{ url_for('universities_list') }}" class="btn btn-link">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+{% if universities %}
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>
+                        <a href="{{ url_for('universities_list', search=search_term, sort_by='university_id', sort_order='asc' if sort_by != 'university_id' or sort_order == 'desc' else 'desc') }}" class="sort-link">
+                            ID
+                            {% if sort_by == 'university_id' %}
+                                {% if sort_order == 'asc' %}↑{% else %}↓{% endif %}
+                            {% endif %}
+                        </a>
+                    </th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Founding Year</th>
+                    <th>Website</th>
+                    <th>Accreditation</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for university in universities %}
+                <tr>
+                    <td>{{ university.university_id }}</td>
+                    <td><strong>{{ university.name }}</strong></td>
+                    <td>{{ university.location }}</td>
+                    <td>{{ university.founding_year }}</td>
+                    <td>
+                        {% if university.website %}
+                            <a href="{{ university.website }}" target="_blank" rel="noopener noreferrer">Visit</a>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ university.accreditation or "—" }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('university_edit', university_id=university.university_id) }}" 
+                           class="btn btn-small btn-secondary">Edit</a>
+                        <a href="{{ url_for('university_delete', university_id=university.university_id) }}" 
+                           class="btn btn-small btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="empty-state">
+        <p>No universities found{% if search_term %} matching "{{ search_term }}"{% endif %}.</p>
+        {% if search_term %}
+            <a href="{{ url_for('universities_list') }}" class="btn btn-primary">View All Universities</a>
+        {% else %}
+            <a href="{{ url_for('university_create') }}" class="btn btn-primary">Add First University</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}
+
